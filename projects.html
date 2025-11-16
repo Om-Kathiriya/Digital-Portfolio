@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Projects - Portfolio</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary-color: #2e4053;
+        --secondary-color: #5d6d7e;
+        --accent-color: #f1c40f;
+        --light-bg: #f4f6f7;
+        --white: #ffffff;
+        --text-dark: #2e4053;
+        --text-light: #85929e;
+        --gradient: linear-gradient(135deg, #2e4053 0%, #5d6d7e 100%);
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: var(--light-bg);
+        min-height: 100vh;
+      }
+
+      /* Navigation */
+      nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: rgba(46, 64, 83, 0.95);
+        backdrop-filter: blur(10px);
+        z-index: 1000;
+        padding: 1rem 0;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 2rem;
+      }
+
+      .logo {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: var(--white);
+        text-decoration: none;
+      }
+
+      .nav-menu {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+      }
+
+      .nav-menu li a {
+        color: var(--white);
+        text-decoration: none;
+        font-size: 1rem;
+        transition: color 0.3s;
+      }
+
+      .nav-menu li a:hover {
+        color: var(--accent-color);
+      }
+
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+      }
+
+      .hamburger span {
+        width: 25px;
+        height: 3px;
+        background: var(--white);
+        margin: 3px 0;
+      }
+
+      /* Content */
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 8rem 2rem 4rem;
+      }
+
+      .page-header {
+        text-align: center;
+        margin-bottom: 3rem;
+      }
+
+      .page-header h1 {
+        font-size: 2.5rem;
+        color: var(--primary-color);
+        margin-bottom: 0.5rem;
+      }
+
+      .page-header .underline {
+        width: 100px;
+        height: 4px;
+        background: var(--accent-color);
+        margin: 1rem auto;
+      }
+
+      .project-card {
+        background: var(--white);
+        border-radius: 15px;
+        overflow: hidden;
+        margin-bottom: 3rem;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s;
+      }
+
+      .project-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      }
+
+      .project-header {
+        background: var(--gradient);
+        color: var(--white);
+        padding: 2rem;
+        position: relative;
+      }
+
+      .project-number {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        font-size: 3rem;
+        font-weight: bold;
+        opacity: 0.2;
+      }
+
+      .project-header h2 {
+        font-size: 1.8rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .project-tags {
+        display: flex;
+        gap: 0.8rem;
+        flex-wrap: wrap;
+        margin-top: 1rem;
+      }
+
+      .tag {
+        background: rgba(255, 255, 255, 0.2);
+        padding: 0.4rem 1rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+      }
+
+      .project-content {
+        padding: 2rem;
+      }
+
+      .project-section {
+        margin-bottom: 2rem;
+      }
+
+      .project-section h3 {
+        color: var(--primary-color);
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .project-section h3 i {
+        color: var(--accent-color);
+      }
+
+      .project-section p {
+        color: var(--text-dark);
+        line-height: 1.8;
+        margin-bottom: 1rem;
+        text-align: justify;
+      }
+
+      .project-section ul {
+        list-style: none;
+        padding-left: 0;
+      }
+
+      .project-section li {
+        color: var(--text-dark);
+        padding: 0.5rem 0;
+        padding-left: 1.5rem;
+        position: relative;
+        line-height: 1.6;
+      }
+
+      .project-section li::before {
+        content: "▸";
+        position: absolute;
+        left: 0;
+        color: var(--accent-color);
+        font-weight: bold;
+      }
+
+      .tech-stack {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .tech-item {
+        background: var(--light-bg);
+        padding: 0.6rem 1.2rem;
+        border-radius: 8px;
+        color: var(--primary-color);
+        font-weight: 500;
+        border-left: 3px solid var(--accent-color);
+      }
+
+      .project-image {
+        width: 100%;
+        height: 300px;
+        background: var(--light-bg);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-light);
+        margin: 1rem 0;
+      }
+
+      .project-links {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1.5rem;
+      }
+
+      .project-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.8rem 1.5rem;
+        background: var(--accent-color);
+        color: var(--primary-color);
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: all 0.3s;
+      }
+
+      .project-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(241, 196, 15, 0.4);
+      }
+
+      .project-btn.secondary {
+        background: var(--light-bg);
+      }
+
+      @media (max-width: 768px) {
+        .hamburger {
+          display: flex;
+        }
+
+        .nav-menu {
+          position: fixed;
+          left: -100%;
+          top: 70px;
+          flex-direction: column;
+          background: rgba(46, 64, 83, 0.98);
+          width: 100%;
+          text-align: center;
+          transition: 0.3s;
+          padding: 2rem 0;
+        }
+
+        .nav-menu.active {
+          left: 0;
+        }
+
+        .tech-stack {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav>
+      <div class="nav-container">
+        <a href="index.html" class="logo">Om's Portfolio</a>
+        <ul class="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="contents.html">Contents</a></li>
+          <li><a href="resume.html">Resume</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="skills.html">Skills</a></li>
+          <li><a href="conclusion.html">Conclusion</a></li>
+        </ul>
+        <div class="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+      <div class="page-header">
+        <h1>Interdisciplinary Projects & Research</h1>
+        <div class="underline"></div>
+        <p style="color: var(--text-light); margin-top: 1rem">
+          Showcasing Innovation Through Cross-Disciplinary Problem-Solving
+        </p>
+      </div>
+
+      <!-- Project 1: Gate Master -->
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-number">01</span>
+          <h2>Gate Master: Comprehensive GATE Exam Preparation Platform</h2>
+          <div class="project-tags">
+            <span class="tag">Web Development</span>
+            <span class="tag">Education Technology</span>
+            <span class="tag">Full-Stack</span>
+          </div>
+        </div>
+
+        <div class="project-content">
+          <div class="project-section">
+            <h3>
+              <i class="fas fa-bullseye"></i> Project Overview & Objectives
+            </h3>
+            <p>
+              Gate Master is a comprehensive web-based platform designed to
+              assist engineering students in preparing for the Graduate Aptitude
+              Test in Engineering (GATE). The platform aims to democratize
+              access to quality GATE preparation resources and provide a
+              structured learning experience through interactive features.
+            </p>
+            <p><strong>Key Objectives:</strong></p>
+            <ul>
+              <li>
+                Create an accessible, user-friendly platform for GATE aspirants
+                across India
+              </li>
+              <li>
+                Implement a daily "Problem of the Day" feature to encourage
+                consistent practice
+              </li>
+              <li>
+                Develop a comprehensive question bank covering all GATE subjects
+              </li>
+              <li>
+                Provide performance analytics and progress tracking for students
+              </li>
+              <li>
+                Build a community-driven platform where students can discuss and
+                learn together
+              </li>
+            </ul>
+          </div>
+
+          <div class="project-section">
+            <h3><i class="fas fa-cogs"></i> Methodologies & Technologies</h3>
+            <p>
+              The project employs a multi-tiered architecture combining
+              front-end, back-end, and database technologies to create a
+              seamless user experience.
+            </p>
+            <div class="tech-stack">
+              <span class="tech-item">HTML5</span>
+              <span class="tech-item">CSS3</span>
+              <span class="tech-item">JavaScript</span>
+              <span class="tech-item">PHP</span>
+              <span class="tech-item">MySQL</span>
+            </div>
+            <p style="margin-top: 1rem">
+              <strong>Development Approach:</strong> Agile methodology with
+              iterative development cycles, allowing for continuous feedback and
+              improvement. Local development using XAMPP for efficient testing
+              and debugging.
+            </p>
+          </div>
+
+          <div class="project-section">
+            <h3><i class="fas fa-trophy"></i> Outcomes & Innovations</h3>
+            <ul>
+              <li>
+                <strong>Daily Problem Feature:</strong> Successfully implemented
+                an automated system that presents users with a new problem
+                daily, increasing user engagement by encouraging regular
+                practice
+              </li>
+              <li>
+                <strong>Database Optimization:</strong> Designed an efficient
+                database schema that handles thousands of questions with optimal
+                query performance
+              </li>
+              <li>
+                <strong>Responsive Design:</strong> Created a mobile-first
+                responsive interface ensuring accessibility across all devices
+              </li>
+              <li>
+                <strong>User Authentication System:</strong> Implemented secure
+                login and registration with password encryption
+              </li>
+              <li>
+                <strong>Progress Tracking:</strong> Developed analytics
+                dashboard showing user performance metrics and improvement areas
+              </li>
+            </ul>
+          </div>
+
+          <div class="project-section">
+            <h3>
+              <i class="fas fa-exclamation-triangle"></i> Challenges & Solutions
+            </h3>
+            <p><strong>Challenge 1: Database Connectivity Issues</strong></p>
+            <p>
+              Initially faced challenges with MySQL connectivity. Resolved by
+              implementing proper JDBC driver configuration and connection
+              pooling for better performance and reliability.
+            </p>
+            <p><strong>Challenge 2: Dynamic Content Loading</strong></p>
+            <p>
+              Implementing the "Problem of the Day" feature required ensuring
+              only one problem displays per day per user. Solved using
+              server-side date validation and session management in PHP.
+            </p>
+            <p><strong>Challenge 3: Performance Optimization</strong></p>
+            <p>
+              Large question database led to slow page loads. Implemented
+              pagination, lazy loading, and database indexing to improve
+              response times by 60%.
+            </p>
+          </div>
+
+          <!-- <div class="project-image">
+            <i class="fas fa-image" style="font-size: 3rem"></i>
+            <span style="margin-left: 1rem"
+              >Project Screenshot / Prototype</span
+            >
+          </div> -->
+
+          <div class="project-links">
+            <a
+              href="https://github.com/Om-Kathiriya/Gate-Masters"
+              class="project-btn"
+              target="_blank"
+            >
+              <i class="fab fa-github"></i> View on GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 2: Medical Image Classification Research -->
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-number">02</span>
+          <h2>Agroshpere: Agricultural Intelligence Platform</h2>
+          <div class="project-tags">
+            <span class="tag">Database Management System</span>
+            <span class="tag">Agricultural AI</span>
+          </div>
+        </div>
+
+        <div class="project-content">
+          <div class="project-section">
+            <h3>
+              <i class="fas fa-bullseye"></i> Research Overview & Objectives
+            </h3>
+            <p>
+              Agrosphere is a comprehensive relational database management
+              system designed to digitize and optimize the agricultural supply
+              chain ecosystem. The platform serves as a centralized data
+              repository connecting farmers, crops, buyers, and transactions
+              while leveraging AI to enhance operational efficiency
+            </p>
+            <p><strong>Key Objectives:</strong></p>
+            <ul>
+              <li>
+                Create a unified database to manage and track the entire
+                agricultural supply chain from farm to market
+              </li>
+              <li>
+                Consolidate farmer profiles, crop information, buyer details,
+                and transaction records in a structured relational model
+              </li>
+              <li>
+                Implement intelligent algorithms to optimize crop yield
+                predictions and logistics planning
+              </li>
+              <li>
+                Enable data-driven decision-making for stakeholders across the
+                agricultural ecosystem
+              </li>
+            </ul>
+          </div>
+
+          <div class="project-section">
+            <h3><i class="fas fa-cogs"></i> Methodology & Approach</h3>
+            <p>
+              The research employs state-of-the-art self-supervised learning
+              frameworks combined with medical imaging datasets to evaluate
+              model performance in data-scarce scenarios.
+            </p>
+            <div class="tech-stack">
+              <span class="tech-item">MySQL</span>
+            </div>
+            <p style="margin-top: 1rem">
+              <strong>Research Methodology:</strong>
+            </p>
+            <ul>
+              <li>
+                Created Entity-Relationship (E-R) diagrams to model key
+                entities: Farmers, Crops, Buyers, Transactions, and Supply Chain
+                components
+              </li>
+              <li>
+                Designed normalized relational schema to ensure data integrity
+                and eliminate redundancy
+              </li>
+              <li>
+                Implemented logical structure optimization based on DBMS
+                characteristics
+              </li>
+            </ul>
+          </div>
+
+          <div class="project-section">
+            <h3><i class="fas fa-trophy"></i> Outcomes & Innovations</h3>
+            <ul>
+              <li>
+                <strong>Intelligent Decision Support:</strong> AI-powered
+                recommendations for crop management and distribution
+              </li>
+              <li>
+                <strong>Supply Chain Transparency:</strong> End-to-end
+                traceability from farmer to buyer
+              </li>
+              <li>
+                <strong>Predictive Analytics:</strong> Forecasting production
+                trends and market demands
+              </li>
+              <li>
+                <strong>Resource Optimization:</strong> Minimized waste through
+                data-driven logistics planning
+              </li>
+            </ul>
+          </div>
+
+          <div class="project-section">
+            <h3>
+              <i class="fas fa-exclamation-triangle"></i> Challenges & Critical
+              Analysis
+            </h3>
+            <p><strong>Challenge 1: Data Integration Complexity</strong></p>
+            <p>
+              <strong>Problem:</strong> Managing heterogeneous data from diverse
+              agricultural sources.
+              <br />
+              <strong>Solution:</strong> Designed flexible relational schema
+              with standardized data formats and implemented ETL processes for
+              data cleansing
+            </p>
+            <p><strong>Challenge 2: Scalability for Large Datasets</strong></p>
+            <p>
+              <strong>Problem:</strong> Handling growing volumes of agricultural
+              transaction and crop data
+              <br />
+              <strong>Solution:</strong>Implemented efficient indexing
+              strategies, query optimization, and database partitioning
+              techniques
+            </p>
+            <p><strong>Challenge 3: Data Consistency</strong></p>
+            <p>
+              <strong>Problem:</strong> Maintaining referential integrity across
+              multiple related entities
+              <br />
+              <strong>Solution:</strong>Implemented proper foreign key
+              constraints, triggers, and transaction management to ensure ACID
+              properties
+            </p>
+            <p><strong>Challenge 4: User Accessibility </strong></p>
+            <p>
+              <strong>Problem:</strong> Making complex database queries
+              accessible to non-technical agricultural stakeholders
+              <br />
+              <strong>Solution:</strong>Developed intuitive dashboard interfaces
+              with pre-built reports and visualization tools
+            </p>
+          </div>
+
+          <!-- <div class="project-image">
+            <i class="fas fa-chart-line" style="font-size: 3rem"></i>
+            <span style="margin-left: 1rem"
+              >Research Results & Visualizations</span
+            >
+          </div> -->
+
+          <div class="project-links">
+            <a
+              href="https://github.com/Om-Kathiriya/DBMS-project"
+              class="project-btn"
+              target="_blank"
+            >
+              <i class="fas fa-file-pdf"></i> View on Github
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const hamburger = document.querySelector(".hamburger");
+      const navMenu = document.querySelector(".nav-menu");
+
+      hamburger.addEventListener("click", () => {
+        navMenu.classList.toggle("active");
+      });
+
+      document.querySelectorAll(".nav-menu li a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navMenu.classList.remove("active");
+        });
+      });
+
+      // Animate project cards
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = "1";
+            entry.target.style.transform = "translateY(0)";
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll(".project-card").forEach((card) => {
+        card.style.opacity = "0";
+        card.style.transform = "translateY(30px)";
+        card.style.transition = "all 0.6s ease";
+        observer.observe(card);
+      });
+    </script>
+  </body>
+</html>

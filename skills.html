@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Skills - Portfolio</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary-color: #2e4053;
+        --secondary-color: #5d6d7e;
+        --accent-color: #f1c40f;
+        --light-bg: #f4f6f7;
+        --white: #ffffff;
+        --text-dark: #2e4053;
+        --text-light: #85929e;
+        --gradient: linear-gradient(135deg, #2e4053 0%, #5d6d7e 100%);
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: var(--light-bg);
+        min-height: 100vh;
+      }
+
+      /* Navigation - Same as other pages */
+      nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: rgba(46, 64, 83, 0.95);
+        backdrop-filter: blur(10px);
+        z-index: 1000;
+        padding: 1rem 0;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 2rem;
+      }
+
+      .logo {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: var(--white);
+        text-decoration: none;
+      }
+
+      .nav-menu {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+      }
+
+      .nav-menu li a {
+        color: var(--white);
+        text-decoration: none;
+        font-size: 1rem;
+        transition: color 0.3s;
+      }
+
+      .nav-menu li a:hover {
+        color: var(--accent-color);
+      }
+
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+      }
+
+      .hamburger span {
+        width: 25px;
+        height: 3px;
+        background: var(--white);
+        margin: 3px 0;
+      }
+
+      /* Content */
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 8rem 2rem 4rem;
+      }
+
+      .page-header {
+        text-align: center;
+        margin-bottom: 3rem;
+      }
+
+      .page-header h1 {
+        font-size: 2.5rem;
+        color: var(--primary-color);
+        margin-bottom: 0.5rem;
+      }
+
+      .page-header .underline {
+        width: 100px;
+        height: 4px;
+        background: var(--accent-color);
+        margin: 1rem auto;
+      }
+
+      .skill-category-section {
+        margin-bottom: 4rem;
+      }
+
+      .category-header {
+        background: var(--gradient);
+        color: var(--white);
+        padding: 1.5rem 2rem;
+        border-radius: 10px 10px 0 0;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .category-header h2 {
+        font-size: 1.8rem;
+      }
+
+      .category-header i {
+        font-size: 2rem;
+        color: var(--accent-color);
+      }
+
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        background: var(--white);
+        padding: 2rem;
+        border-radius: 0 0 10px 10px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .skill-card {
+        background: var(--light-bg);
+        padding: 2rem;
+        border-radius: 10px;
+        border-left: 4px solid var(--accent-color);
+        transition: all 0.3s;
+      }
+
+      .skill-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      }
+
+      .skill-card h3 {
+        color: var(--primary-color);
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .skill-level {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin: 1rem 0;
+      }
+
+      .skill-level-label {
+        color: var(--text-light);
+        font-size: 0.9rem;
+        min-width: 80px;
+      }
+
+      .progress-bar {
+        flex: 1;
+        height: 8px;
+        background: #e0e0e0;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: var(--accent-color);
+        border-radius: 10px;
+        transition: width 1s ease;
+      }
+
+      .skill-description {
+        color: var(--text-dark);
+        line-height: 1.6;
+        margin-top: 1rem;
+      }
+
+      .artifact-section {
+        margin-top: 1.5rem;
+        padding-top: 1rem;
+        border-top: 2px dashed var(--text-light);
+      }
+
+      .artifact-section h4 {
+        color: var(--primary-color);
+        font-size: 1rem;
+        margin-bottom: 0.8rem;
+      }
+
+      .artifact-links {
+        display: flex;
+        flex-direction: row;
+        gap: 1rem;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      /* UPDATED: All buttons now have the same round styling */
+      .artifact-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        width: 70px;
+        height: 70px;
+        background: var(--white);
+        color: var(--primary-color);
+        text-decoration: none;
+        border-radius: 50%;
+        font-size: 0.75rem;
+        border: 2px solid var(--secondary-color);
+        transition: all 0.3s;
+        padding: 0.5rem;
+      }
+
+      .artifact-btn i {
+        font-size: 1.5rem;
+      }
+
+      .artifact-btn:hover {
+        background: var(--accent-color);
+        border-color: var(--accent-color);
+        transform: translateY(-5px) scale(1.05);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .code-snippet {
+        background: var(--primary-color);
+        color: #f8f8f2;
+        padding: 1rem;
+        border-radius: 8px;
+        font-family: "Courier New", monospace;
+        font-size: 0.9rem;
+        margin-top: 1rem;
+        overflow-x: auto;
+      }
+
+      @media (max-width: 768px) {
+        .hamburger {
+          display: flex;
+        }
+
+        .nav-menu {
+          position: fixed;
+          left: -100%;
+          top: 70px;
+          flex-direction: column;
+          background: rgba(46, 64, 83, 0.98);
+          width: 100%;
+          text-align: center;
+          transition: 0.3s;
+          padding: 2rem 0;
+        }
+
+        .nav-menu.active {
+          left: 0;
+        }
+
+        .skills-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav>
+      <div class="nav-container">
+        <a href="index.html" class="logo">Om's Portfolio</a>
+        <ul class="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="contents.html">Contents</a></li>
+          <li><a href="resume.html">Resume</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="skills.html">Skills</a></li>
+          <li><a href="conclusion.html">Conclusion</a></li>
+        </ul>
+        <div class="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+      <div class="page-header">
+        <h1>Advanced Skill Development & Mastery</h1>
+        <div class="underline"></div>
+        <p style="color: var(--text-light); margin-top: 1rem">
+          Technical Proficiencies, Soft Skills & Creative Competencies
+        </p>
+      </div>
+
+      <!-- Technical Skills -->
+      <div class="skill-category-section">
+        <div class="category-header">
+          <i class="fas fa-code"></i>
+          <h2>Technical Proficiencies</h2>
+        </div>
+        <div class="skills-grid">
+          <!-- Skill 1: Full-Stack Web Development -->
+          <div class="skill-card">
+            <h3>
+              <i class="fas fa-laptop-code"></i> Full-Stack Web Development
+            </h3>
+            <div class="skill-level">
+              <span class="skill-level-label">Proficiency:</span>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 70%"></div>
+              </div>
+              <span style="color: var(--accent-color); font-weight: bold"
+                >75%</span
+              >
+            </div>
+            <p class="skill-description">
+              Proficient in building end-to-end web applications using modern
+              frameworks and technologies. Experienced in both frontend and
+              backend development with strong understanding of MVC architecture.
+            </p>
+            <div class="artifact-section">
+              <h4>Technologies & Tools:</h4>
+              <p
+                style="
+                  color: var(--text-dark);
+                  font-size: 0.9rem;
+                  margin-top: 0.5rem;
+                "
+              >
+                HTML5, CSS3, JavaScript, React.js, Node.js, PHP, JSP, Django,
+                MySQL, MongoDB
+              </p>
+              <div class="artifact-links" style="margin-top: 1rem">
+                <a
+                  href="https://github.com/Om-Kathiriya/Gate-Masters"
+                  class="artifact-btn"
+                  target="_blank"
+                >
+                  <i class="fab fa-github"></i>
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Skill 3: C++ & Algorithms -->
+          <div class="skill-card">
+            <h3>
+              <i class="fas fa-code-branch"></i> C++ & Algorithm Optimization
+            </h3>
+            <div class="skill-level">
+              <span class="skill-level-label">Proficiency:</span>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 78%"></div>
+              </div>
+              <span style="color: var(--accent-color); font-weight: bold"
+                >90%</span
+              >
+            </div>
+            <p class="skill-description">
+              Solid understanding of data structures, algorithms, and
+              computational complexity. Experienced in optimizing code for
+              performance and solving time-complexity issues in competitive
+              programming.
+            </p>
+            <div class="artifact-section">
+              <h4>Key Achievements:</h4>
+              <ul style="list-style: none; padding-left: 0; margin-top: 0.5rem">
+                <li style="color: var(--text-dark); padding: 0.3rem 0">
+                  ✓ Resolved TLE issues through optimization techniques
+                </li>
+                <li style="color: var(--text-dark); padding: 0.3rem 0">
+                  ✓ Implemented efficient data structures for complex problems
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Skill 4: Database Design -->
+          <div class="skill-card">
+            <h3>
+              <i class="fas fa-database"></i> Database Design & Management
+            </h3>
+            <div class="skill-level">
+              <span class="skill-level-label">Proficiency:</span>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 82%"></div>
+              </div>
+              <span style="color: var(--accent-color); font-weight: bold"
+                >82%</span
+              >
+            </div>
+            <p class="skill-description">
+              Expertise in relational database design, SQL optimization, and
+              database connectivity. Skilled in designing normalized schemas and
+              writing efficient queries for web applications.
+            </p>
+            <div class="artifact-section">
+              <div class="artifact-links">
+                <a
+                  href="https://github.com/Om-Kathiriya/DBMS-project"
+                  class="artifact-btn"
+                  target="_blank"
+                >
+                  <i class="fas fa-database"></i>
+                  <span>Projects</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Soft Skills -->
+      <div class="skill-category-section">
+        <div class="category-header">
+          <i class="fas fa-users"></i>
+          <h2>Soft Skills & Interpersonal Competencies</h2>
+        </div>
+        <div class="skills-grid">
+          <!-- Soft Skill 1 -->
+          <div class="skill-card">
+            <h3>
+              <i class="fas fa-comments"></i> Communication & Presentation
+            </h3>
+            <div class="skill-level">
+              <span class="skill-level-label">Proficiency:</span>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 75%"></div>
+              </div>
+              <span style="color: var(--accent-color); font-weight: bold"
+                >75%</span
+              >
+            </div>
+            <p class="skill-description">
+              Effective at explaining complex technical concepts to diverse
+              audiences. Experienced in creating presentations and technical
+              documentation for academic and project purposes.
+            </p>
+            <div class="artifact-section">
+              <h4>Demonstrated Through:</h4>
+              <ul style="list-style: none; padding-left: 0; margin-top: 0.5rem">
+                <li style="color: var(--text-dark); padding: 0.3rem 0">
+                  ✓ Academic presentations using Presentations.ai
+                </li>
+                <li style="color: var(--text-dark); padding: 0.3rem 0">
+                  ✓ Conference paper preparation
+                </li>
+                <li style="color: var(--text-dark); padding: 0.3rem 0">
+                  ✓ Technical documentation for projects
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Soft Skill 2 - Competitive Programming Buttons -->
+          <div class="skill-card">
+            <h3>
+              <i class="fas fa-puzzle-piece"></i> Problem-Solving & Critical
+              Thinking
+            </h3>
+            <div class="skill-level">
+              <span class="skill-level-label">Proficiency:</span>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 88%"></div>
+              </div>
+              <span style="color: var(--accent-color); font-weight: bold"
+                >88%</span
+              >
+            </div>
+            <p class="skill-description">
+              Strong analytical mindset with ability to break down complex
+              problems into manageable components. Excels at debugging,
+              optimization, and finding innovative solutions to technical
+              challenges.
+            </p>
+            <div class="artifact-section">
+              <h4>Competitive Programming Profiles:</h4>
+              <div class="artifact-links">
+                <a
+                  href="https://leetcode.com/u/Omkathiriya/"
+                  target="_blank"
+                  class="artifact-btn"
+                >
+                  <i class="fas fa-code"></i>
+                  <span>LeetCode</span>
+                </a>
+                <a
+                  href="https://www.codechef.com/users/om2205"
+                  target="_blank"
+                  class="artifact-btn"
+                >
+                  <i class="fas fa-utensils"></i>
+                  <span>CodeChef</span>
+                </a>
+                <a
+                  href="https://codeforces.com/profile/Om-kathiriya"
+                  target="_blank"
+                  class="artifact-btn"
+                >
+                  <i class="fas fa-trophy"></i>
+                  <span>Codeforces</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Soft Skill 4 -->
+          <div class="skill-card">
+            <h3>
+              <i class="fas fa-lightbulb"></i> Adaptability & Learning Agility
+            </h3>
+            <div class="skill-level">
+              <span class="skill-level-label">Proficiency:</span>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 90%"></div>
+              </div>
+              <span style="color: var(--accent-color); font-weight: bold"
+                >90%</span
+              >
+            </div>
+            <p class="skill-description">
+              Quick to learn new technologies and frameworks. Demonstrated
+              through successfully picking up Django, React, and various ML
+              frameworks within short timeframes for project requirements.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Creative Competencies -->
+      <div class="skill-category-section">
+        <div class="category-header">
+          <i class="fas fa-palette"></i>
+          <h2>Creative Competencies</h2>
+        </div>
+        <div class="skills-grid">
+          <!-- Creative Skill 1 -->
+          <div class="skill-card">
+            <h3><i class="fas fa-pencil-ruler"></i> UI/UX Design Thinking</h3>
+            <div class="skill-level">
+              <span class="skill-level-label">Proficiency:</span>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 70%"></div>
+              </div>
+              <span style="color: var(--accent-color); font-weight: bold"
+                >70%</span
+              >
+            </div>
+            <p class="skill-description">
+              Understanding of user-centered design principles and ability to
+              create intuitive, responsive interfaces. Focus on balancing
+              aesthetics with functionality in web development projects.
+            </p>
+            <div class="artifact-section">
+              <div class="artifact-links">
+                <a href="#" class="artifact-btn">
+                  <i class="fas fa-image"></i>
+                  <span>Portfolio</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Creative Skill 2 -->
+          <div class="skill-card">
+            <h3>
+              <i class="fas fa-project-diagram"></i> System Architecture Design
+            </h3>
+            <div class="skill-level">
+              <span class="skill-level-label">Proficiency:</span>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 75%"></div>
+              </div>
+              <span style="color: var(--accent-color); font-weight: bold"
+                >75%</span
+              >
+            </div>
+            <p class="skill-description">
+              Ability to design scalable system architectures and create visual
+              representations of complex systems. Experience in planning
+              database schemas and application workflows.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const hamburger = document.querySelector(".hamburger");
+      const navMenu = document.querySelector(".nav-menu");
+
+      hamburger.addEventListener("click", () => {
+        navMenu.classList.toggle("active");
+      });
+
+      document.querySelectorAll(".nav-menu li a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navMenu.classList.remove("active");
+        });
+      });
+
+      // Animate progress bars on scroll
+      const progressBars = document.querySelectorAll(".progress-fill");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const width = entry.target.style.width;
+              entry.target.style.width = "0";
+              setTimeout(() => {
+                entry.target.style.width = width;
+              }, 100);
+            }
+          });
+        },
+        { threshold: 0.5 }
+      );
+
+      progressBars.forEach((bar) => observer.observe(bar));
+    </script>
+  </body>
+</html>

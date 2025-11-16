@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Table of Contents - Portfolio</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary-color: #333333; /* Charcoal */
+        --secondary-color: #555555; /* Medium Gray */
+        --accent-color: #4a90e2; /* Muted Blue */
+        --light-bg: #f8f9fa; /* Off White */
+        --white: #ffffff;
+        --text-dark: #333333;
+        --text-light: #888888;
+        --gradient: linear-gradient(135deg, #333333 0%, #555555 100%);
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: var(--light-bg);
+        min-height: 100vh;
+      }
+
+      /* Navigation (Same as index.html) */
+      nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: rgba(44, 62, 80, 0.95);
+        backdrop-filter: blur(10px);
+        z-index: 1000;
+        padding: 1rem 0;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 2rem;
+      }
+
+      .logo {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: var(--white);
+        text-decoration: none;
+      }
+
+      .nav-menu {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+      }
+
+      .nav-menu li a {
+        color: var(--white);
+        text-decoration: none;
+        font-size: 1rem;
+        transition: color 0.3s;
+      }
+
+      .nav-menu li a:hover {
+        color: var(--accent-color);
+      }
+
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+      }
+
+      .hamburger span {
+        width: 25px;
+        height: 3px;
+        background: var(--white);
+        margin: 3px 0;
+      }
+
+      /* Main Content */
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 8rem 2rem 4rem;
+      }
+
+      .page-header {
+        text-align: center;
+        margin-bottom: 3rem;
+      }
+
+      .page-header h1 {
+        font-size: 2.5rem;
+        color: var(--primary-color);
+        margin-bottom: 0.5rem;
+      }
+
+      .page-header .underline {
+        width: 100px;
+        height: 4px;
+        background: var(--accent-color);
+        margin: 1rem auto;
+      }
+
+      .contents-grid {
+        display: grid;
+        gap: 1.5rem;
+      }
+
+      .content-item {
+        background: var(--white);
+        padding: 1.5rem;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+      }
+
+      .content-item:hover {
+        transform: translateX(10px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      .content-number {
+        font-size: 2rem;
+        font-weight: bold;
+        color: var(--secondary-color);
+        min-width: 60px;
+      }
+
+      .content-details {
+        flex: 1;
+      }
+
+      .content-details h3 {
+        color: var(--primary-color);
+        margin-bottom: 0.5rem;
+        font-size: 1.3rem;
+      }
+
+      .content-details p {
+        color: var(--text-light);
+        font-size: 0.95rem;
+      }
+
+      .content-link {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .content-icon {
+        font-size: 2rem;
+        color: var(--accent-color);
+      }
+
+      @media (max-width: 768px) {
+        .hamburger {
+          display: flex;
+        }
+
+        .nav-menu {
+          position: fixed;
+          left: -100%;
+          top: 70px;
+          flex-direction: column;
+          background: rgba(44, 62, 80, 0.98);
+          width: 100%;
+          text-align: center;
+          transition: 0.3s;
+          padding: 2rem 0;
+        }
+
+        .nav-menu.active {
+          left: 0;
+        }
+
+        .content-item {
+          flex-direction: column;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav>
+      <div class="nav-container">
+        <a href="index.html" class="logo">Om's Portfolio</a>
+        <ul class="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="contents.html">Contents</a></li>
+          <li><a href="resume.html">Resume</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="skills.html">Skills</a></li>
+          <li><a href="conclusion.html">Conclusion</a></li>
+        </ul>
+        <div class="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+      <div class="page-header">
+        <h1>Table of Contents</h1>
+        <div class="underline"></div>
+        <p style="color: var(--text-light); margin-top: 1rem">
+          Navigate through my academic journey
+        </p>
+      </div>
+
+      <div class="contents-grid">
+        <a href="index.html" class="content-link">
+          <div class="content-item">
+            <div class="content-number">01</div>
+            <div class="content-details">
+              <h3>Cover Page</h3>
+              <p>Professional introduction and academic philosophy tagline</p>
+            </div>
+            <i class="fas fa-home content-icon"></i>
+          </div>
+        </a>
+
+        <a href="resume.html" class="content-link">
+          <div class="content-item">
+            <div class="content-number">02</div>
+            <div class="content-details">
+              <h3>Resume / CV</h3>
+              <p>
+                Education, experience, skills, certifications, and achievements
+              </p>
+            </div>
+            <i class="fas fa-file-alt content-icon"></i>
+          </div>
+        </a>
+
+        <a href="projects.html" class="content-link">
+          <div class="content-item">
+            <div class="content-number">03</div>
+            <div class="content-details">
+              <h3>Projects</h3>
+              <p>
+                Academic projects demonstrating cross-disciplinary
+                problem-solving
+              </p>
+            </div>
+            <i class="fas fa-project-diagram content-icon"></i>
+          </div>
+        </a>
+
+        <a href="skills.html" class="content-link">
+          <div class="content-item">
+            <div class="content-number">04</div>
+            <div class="content-details">
+              <h3>Advanced Skill Development</h3>
+              <p>Technical, soft, and creative competencies with artifacts</p>
+            </div>
+            <i class="fas fa-code content-icon"></i>
+          </div>
+        </a>
+
+        <a href="conclusion.html" class="content-link">
+          <div class="content-item">
+            <div class="content-number">05</div>
+            <div class="content-details">
+              <h3>Conclusion & Self-Assessment</h3>
+              <p>Key achievements, reflections, and SWOT analysis</p>
+            </div>
+            <i class="fas fa-check-circle content-icon"></i>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <script>
+      const hamburger = document.querySelector(".hamburger");
+      const navMenu = document.querySelector(".nav-menu");
+
+      hamburger.addEventListener("click", () => {
+        navMenu.classList.toggle("active");
+      });
+
+      document.querySelectorAll(".nav-menu li a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navMenu.classList.remove("active");
+        });
+      });
+
+      // Animate content items on scroll
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = "1";
+            entry.target.style.transform = "translateY(0)";
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll(".content-item").forEach((item) => {
+        item.style.opacity = "0";
+        item.style.transform = "translateY(20px)";
+        item.style.transition = "all 0.5s ease";
+        observer.observe(item);
+      });
+    </script>
+  </body>
+</html>

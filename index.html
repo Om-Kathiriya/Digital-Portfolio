@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Academic Portfolio</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary-color: #333333;
+        --secondary-color: #555555;
+        --accent-color: #4a90e2;
+        --light-bg: #f8f9fa;
+        --white: #ffffff;
+        --text-dark: #333333;
+        --text-light: #888888;
+        --gradient: linear-gradient(135deg, #333333 0%, #555555 100%);
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: var(--gradient);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      /* Page Loader Animation */
+      .page-loader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--gradient);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        transition: opacity 0.5s, visibility 0.5s;
+      }
+
+      .page-loader.hidden {
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      .wave-container {
+        display: flex;
+        gap: 5px;
+        margin-bottom: 30px;
+      }
+
+      .wave-bar {
+        width: 8px;
+        height: 60px;
+        background: linear-gradient(to top, var(--accent-color), #ffffff);
+        border-radius: 10px;
+        animation: wave 1.2s ease-in-out infinite;
+        box-shadow: 0 0 10px rgba(74, 144, 226, 0.5);
+      }
+
+      .wave-bar:nth-child(1) {
+        animation-delay: 0s;
+      }
+      .wave-bar:nth-child(2) {
+        animation-delay: 0.1s;
+      }
+      .wave-bar:nth-child(3) {
+        animation-delay: 0.2s;
+      }
+      .wave-bar:nth-child(4) {
+        animation-delay: 0.3s;
+      }
+      .wave-bar:nth-child(5) {
+        animation-delay: 0.4s;
+      }
+
+      .loader-text {
+        color: var(--white);
+        font-size: 1.4rem;
+        font-weight: bold;
+        letter-spacing: 5px;
+        animation: textGlow 2s ease-in-out infinite;
+      }
+
+      @keyframes wave {
+        0%,
+        100% {
+          transform: scaleY(0.5);
+          opacity: 0.5;
+        }
+        50% {
+          transform: scaleY(1.5);
+          opacity: 1;
+        }
+      }
+
+      @keyframes textGlow {
+        0%,
+        100% {
+          text-shadow: 0 0 10px rgba(74, 144, 226, 0.5);
+        }
+        50% {
+          text-shadow: 0 0 20px var(--accent-color),
+            0 0 30px var(--accent-color);
+        }
+      }
+      /* Navigation Animation */
+      nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: rgba(44, 62, 80, 0.95);
+        backdrop-filter: blur(10px);
+        z-index: 1000;
+        padding: 1rem 0;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        opacity: 0;
+        transform: translateY(-100%);
+        animation: slideDown 0.8s ease forwards;
+        animation-delay: 0.3s;
+      }
+
+      @keyframes slideDown {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 2rem;
+      }
+
+      .logo {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: var(--white);
+        text-decoration: none;
+      }
+
+      .nav-menu {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+      }
+
+      .nav-menu li {
+        opacity: 0;
+        animation: fadeInRight 0.5s ease forwards;
+      }
+
+      .nav-menu li:nth-child(1) {
+        animation-delay: 0.5s;
+      }
+      .nav-menu li:nth-child(2) {
+        animation-delay: 0.6s;
+      }
+      .nav-menu li:nth-child(3) {
+        animation-delay: 0.7s;
+      }
+      .nav-menu li:nth-child(4) {
+        animation-delay: 0.8s;
+      }
+      .nav-menu li:nth-child(5) {
+        animation-delay: 0.9s;
+      }
+      .nav-menu li:nth-child(6) {
+        animation-delay: 1s;
+      }
+
+      @keyframes fadeInRight {
+        from {
+          opacity: 0;
+          transform: translateX(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .nav-menu li a {
+        color: var(--white);
+        text-decoration: none;
+        font-size: 1rem;
+        transition: color 0.3s;
+        position: relative;
+      }
+
+      .nav-menu li a:hover {
+        color: var(--accent-color);
+      }
+
+      .nav-menu li a::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--accent-color);
+        transition: width 0.3s;
+      }
+
+      .nav-menu li a:hover::after {
+        width: 100%;
+      }
+
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+      }
+
+      .hamburger span {
+        width: 25px;
+        height: 3px;
+        background: var(--white);
+        margin: 3px 0;
+        transition: 0.3s;
+      }
+
+      /* Cover Page */
+      .cover-section {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 6rem 2rem 2rem;
+      }
+
+      .cover-content {
+        max-width: 800px;
+      }
+
+      .profile-image {
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 5px solid var(--white);
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        margin-bottom: 2rem;
+        opacity: 0;
+        animation: zoomIn 1s ease forwards, float 3s ease-in-out infinite;
+        animation-delay: 0.5s, 1.5s;
+      }
+
+      @keyframes zoomIn {
+        from {
+          opacity: 0;
+          transform: scale(0.5);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      .cover-content h1 {
+        font-size: 3rem;
+        color: var(--white);
+        margin-bottom: 1rem;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        opacity: 0;
+        animation: fadeInUp 1s ease forwards;
+        animation-delay: 0.8s;
+      }
+
+      .cover-content h2 {
+        font-size: 1.5rem;
+        color: var(--light-bg);
+        margin-bottom: 0.5rem;
+        opacity: 0;
+        animation: fadeInUp 1s ease forwards;
+        animation-delay: 1s;
+      }
+
+      .cover-content h3 {
+        font-size: 1.2rem;
+        color: var(--light-bg);
+        margin-bottom: 1.5rem;
+        font-weight: normal;
+        opacity: 0;
+        animation: fadeInUp 1s ease forwards;
+        animation-delay: 1.2s;
+      }
+
+      .tagline {
+        font-size: 1.1rem;
+        color: var(--accent-color);
+        font-style: italic;
+        margin-bottom: 2rem;
+        padding: 1rem;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        backdrop-filter: blur(5px);
+        opacity: 0;
+        animation: fadeInUp 1s ease forwards;
+        animation-delay: 1.4s;
+      }
+
+      .cta-button {
+        display: inline-block;
+        padding: 1rem 2.5rem;
+        background: var(--accent-color);
+        color: var(--white);
+        text-decoration: none;
+        border-radius: 50px;
+        font-size: 1.1rem;
+        margin-top: 2rem;
+        transition: all 0.3s;
+        box-shadow: 0 5px 20px rgba(230, 126, 34, 0.4);
+        opacity: 0;
+        animation: bounceIn 1s ease forwards;
+        animation-delay: 1.6s;
+      }
+
+      .cta-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 30px rgba(230, 126, 34, 0.6);
+      }
+
+      @keyframes bounceIn {
+        0% {
+          opacity: 0;
+          transform: scale(0.3);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.05);
+        }
+        70% {
+          transform: scale(0.9);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      .social-links {
+        display: flex;
+        gap: 1.5rem;
+        justify-content: center;
+        margin-top: 2rem;
+      }
+
+      .social-links a {
+        color: var(--white);
+        font-size: 1.5rem;
+        transition: all 0.3s;
+        opacity: 0;
+        animation: fadeInUp 0.5s ease forwards;
+      }
+
+      .social-links a:nth-child(1) {
+        animation-delay: 1.8s;
+      }
+      .social-links a:nth-child(2) {
+        animation-delay: 1.9s;
+      }
+      .social-links a:nth-child(3) {
+        animation-delay: 2s;
+      }
+      .social-links a:nth-child(4) {
+        animation-delay: 2.1s;
+      }
+
+      .social-links a:hover {
+        color: var(--accent-color);
+        transform: translateY(-5px);
+      }
+
+      /* Animations */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-20px);
+        }
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .hamburger {
+          display: flex;
+        }
+
+        .nav-menu {
+          position: fixed;
+          left: -100%;
+          top: 70px;
+          flex-direction: column;
+          background: rgba(44, 62, 80, 0.98);
+          width: 100%;
+          text-align: center;
+          transition: 0.3s;
+          padding: 2rem 0;
+        }
+
+        .nav-menu.active {
+          left: 0;
+        }
+
+        .cover-content h1 {
+          font-size: 2rem;
+        }
+
+        .cover-content h2 {
+          font-size: 1.2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Page Loader -->
+    <div class="page-loader" id="pageLoader">
+      <div class="wave-container">
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+      </div>
+      <div class="loader-text">Digital Portfolio</div>
+    </div>
+    <!-- Navigation -->
+    <nav>
+      <div class="nav-container">
+        <a href="index.html" class="logo">Om's Portfolio</a>
+        <ul class="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="contents.html">Contents</a></li>
+          <li><a href="resume.html">Resume</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="skills.html">Skills</a></li>
+          <li><a href="conclusion.html">Conclusion</a></li>
+        </ul>
+        <div class="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Cover Section -->
+    <section class="cover-section">
+      <div class="cover-content">
+        <img src="om2.jpg" alt="Profile Photo" class="profile-image" />
+        <h1>Kathiriya Om Atulbhai</h1>
+        <h2>Bachelor of Technology in Computer Science</h2>
+        <h3>Pandit Deendayal Energy University</h3>
+        <div class="tagline">
+          "Bridging Technology and Innovation: A Journey of Continuous Learning
+          and Problem-Solving"
+        </div>
+        <a href="contents.html" class="cta-button">Explore Portfolio</a>
+        <div class="social-links">
+          <a
+            href="https://www.linkedin.com/in/om-kathiriya-410007212/"
+            target="_blank"
+            title="LinkedIn"
+            ><i class="fab fa-linkedin"></i
+          ></a>
+          <a
+            href="https://github.com/Om-Kathiriya"
+            target="_blank"
+            title="GitHub"
+            ><i class="fab fa-github"></i
+          ></a>
+          <a
+            href="https://mail.google.com/mail/?view=cm&to=omkathiriya07@gmail.com"
+            target="_blank"
+            title="Email Me"
+            ><i class="fas fa-envelope"></i
+          ></a>
+          <a href="tel:+919974883518" title="Phone"
+            ><i class="fas fa-phone"></i
+          ></a>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      // Page Loader
+      window.addEventListener("load", function () {
+        const loader = document.getElementById("pageLoader");
+        setTimeout(() => {
+          loader.classList.add("hidden");
+        }, 1000);
+      });
+
+      // Hamburger Menu Toggle
+      const hamburger = document.querySelector(".hamburger");
+      const navMenu = document.querySelector(".nav-menu");
+
+      hamburger.addEventListener("click", () => {
+        navMenu.classList.toggle("active");
+      });
+
+      // Close menu when clicking on a link
+      document.querySelectorAll(".nav-menu li a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navMenu.classList.remove("active");
+        });
+      });
+
+      // Smooth scroll animation for CTA button
+      document
+        .querySelector(".cta-button")
+        .addEventListener("click", function (e) {
+          this.style.transform = "scale(0.95)";
+          setTimeout(() => {
+            this.style.transform = "scale(1)";
+          }, 150);
+        });
+    </script>
+  </body>
+</html>
